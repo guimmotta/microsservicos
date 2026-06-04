@@ -1,0 +1,28 @@
+services:
+  cliente-db:
+    image: postgres:16
+    container_name: cliente-db
+    environment:
+      POSTGRES_DB: cliente_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - cliente-data:/var/lib/postgresql/data
+
+  produto-db:
+    image: postgres:16
+    container_name: produto-db
+    environment:
+      POSTGRES_DB: produto_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - produto-data:/var/lib/postgresql/data
+
+volumes:
+  cliente-data:
+  produto-data:
